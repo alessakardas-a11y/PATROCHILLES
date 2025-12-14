@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATROCHILLES ZINE - Предзаказ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Добавляем библиотеку для создания скриншотов -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --gold-light: #F4E4BC;
+            --gold-main: #C5A059;
+            --gold-dark: #8A6E36;
+            --deep-red: #731818;
+            --marble-bg: #F9F7F2;
+            --dark-text: #2C2C2C;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--dark-text);
+            /* Subtle texture for background outside the paper */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23262626' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Greek Meander Pattern CSS Generator */
+        .greek-border-top {
+            height: 40px;
+            width: 100%;
+            background-color: var(--deep-red);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill='%23C5A059' fill-opacity='1' d='M0 10h10v10H0V10zm10 10h10v10H10V20zm10-10h10v10H20V10zM30 0h10v10H30V0zM20 30h10v10H20V30zM0 30h10v10H0V30z'/%3E%3Cpath fill='none' stroke='%23C5A059' stroke-width='2' d='M5 15h20v10H5V15zm10-10h20v10H15V5z'/%3E%3C/svg%3E");
+            background-size: 30px 30px;
+            border-bottom: 2px solid var(--gold-main);
+        }
+
+        .greek-border-bottom {
+            height: 40px;
+            width: 100%;
+            background-color: var(--deep-red);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill='%23C5A059' fill-opacity='1' d='M0 10h10v10H0V10zm10 10h10v10H10V20zm10-10h10v10H20V10zM30 0h10v10H30V0zM20 30h10v10H20V30zM0 30h10v10H0V30z'/%3E%3Cpath fill='none' stroke='%23C5A059' stroke-width='2' d='M5 15h20v10H5V15zm10-10h20v10H15V5z'/%3E%3C/svg%3E");
+            background-size: 30px 30px;
+            border-top: 2px solid var(--gold-main);
+            transform: rotate(180deg);
+        }
+
+        /* Gold Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to bottom, var(--gold-main), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-border-box {
+            border: 2px solid var(--gold-main);
+            position: relative;
+        }
+        
+        .gold-border-box::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid var(--gold-light);
+            pointer-events: none;
+        }
+
+        .stat-card {
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Smooth scroll styling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Стиль для кнопки скачивания */
+        .download-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--deep-red);
+            color: var(--marble-bg);
+            border: 2px solid var(--gold-main);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-btn:hover {
+            background-color: var(--gold-main);
+            color: var(--deep-red);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 flex justify-center items-start">
+
+    <!-- Main Container (The Paper/Scroll) -->
+    <main id="capture-area" class="w-full max-w-3xl bg-[#F9F7F2] shadow-2xl overflow-hidden relative">
+        
+        <!-- Top Ornament -->
+        <div class="greek-border-top"></div>
+
+        <!-- Header Section -->
+        <header class="text-center pt-12 pb-8 px-8 relative">
+            <!-- Laurel Wreath Icon (Inline SVG) -->
+            <div class="flex justify-center mb-4">
+                <svg width="80" height="60" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 70C50 70 20 65 10 30C5 15 10 5 10 5C10 5 15 15 25 25C25 25 15 15 15 30C15 45 35 55 50 60" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M50 70C50 70 80 65 90 30C95 15 90 5 90 5C90 5 85 15 75 25C75 25 85 15 85 30C85 45 65 55 50 60" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h1 class="font-cinzel font-bold text-4xl md:text-6xl text-[#2C2C2C] tracking-widest mb-2">
+                PATROCHILLES
+            </h1>
+            <h2 class="font-cinzel text-xl md:text-2xl text-[#8A6E36] tracking-[0.3em] uppercase">
+                Zine
+            </h2>
+            
+            <div class="mt-8 flex items-center justify-center gap-4">
+                <span class="h-[1px] w-12 bg-[#C5A059]"></span>
+                <p class="font-bold text-xl text-[#731818] uppercase tracking-wide">Предзаказы открыты</p>
+                <span class="h-[1px] w-12 bg-[#C5A059]"></span>
+            </div>
+
+            <p class="font-cinzel text-2xl mt-4 font-bold text-[#2C2C2C]">
+                15.12.2025 — 20.01.2026
+            </p>
+        </header>
+
+        <!-- Intro Text -->
+        <section class="px-8 md:px-12 text-center text-lg leading-relaxed">
+            <p class="mb-6">
+                Друзья, мы с радостью объявляем об открытии предзаказов! <br>
+                Погрузитесь в легендарную историю любви и войны.
+            </p>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="px-6 md:px-12 py-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="stat-card p-4 text-center border border-[#E5E5E5]">
+                    <div class="font-cinzel text-2xl text-[#C5A059] mb-1">A5</div>
+                    <div class="text-sm uppercase tracking-wide text-gray-600">Формат</div>
+                </div>
+                <div class="stat-card p-4 text-center border border-[#E5E5E5]">
+                    <div class="font-cinzel text-2xl text-[#C5A059] mb-1">80+</div>
+                    <div class="text-sm uppercase tracking-wide text-gray-600">Страниц</div>
+                </div>
+                <div class="stat-card p-4 text-center border border-[#E5E5E5]">
+                    <div class="font-cinzel text-2xl text-[#C5A059] mb-1">39</div>
+                    <div class="text-sm uppercase tracking-wide text-gray-600">Художников</div>
+                </div>
+                <div class="stat-card p-4 text-center border border-[#E5E5E5]">
+                    <div class="font-cinzel text-2xl text-[#C5A059] mb-1">Твердая</div>
+                    <div class="text-sm uppercase tracking-wide text-gray-600">Обложка</div>
+                </div>
+            </div>
+            <div class="text-center mt-2 text-sm text-gray-500 font-serif italic">
+                ...и 7 талантливых писателей
+            </div>
+        </section>
+
+        <!-- How to Order -->
+        <section class="px-6 md:px-12 py-8 bg-white/50 my-6">
+            <h3 class="font-cinzel text-2xl text-center text-[#731818] mb-8 flex items-center justify-center">
+                <span class="text-3xl mr-3">✦</span> Как оформить предзаказ <span class="text-3xl ml-3">✦</span>
+            </h3>
+            
+            <div class="space-y-6 max-w-lg mx-auto">
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#C5A059] text-white flex items-center justify-center font-cinzel font-bold">1</div>
+                    <div>
+                        <p class="font-bold text-lg mb-1">Заполните форму</p>
+                        <a href="#" class="inline-block bg-[#2C2C2C] text-white px-4 py-2 text-sm uppercase tracking-wider hover:bg-[#731818] transition-colors">
+                            Перейти к Google-форме
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#C5A059] text-white flex items-center justify-center font-cinzel font-bold">2</div>
+                    <div>
+                        <p class="font-bold text-lg mb-1">Напишите нам</p>
+                        <p class="text-gray-700 leading-snug">
+                            Отправьте ваши ФИО, указанные в форме, в личные сообщения нашего 
+                            <a href="#" class="text-[#731818] font-bold underline hover:no-underline">ТГ канала</a> или 
+                            <a href="#" class="text-[#731818] font-bold underline hover:no-underline">сообщества ВК</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#C5A059] text-white flex items-center justify-center font-cinzel font-bold">3</div>
+                    <div>
+                        <p class="font-bold text-lg mb-1">Оплатите заказ</p>
+                        <p class="text-gray-700 leading-snug">
+                            Мы вышлем реквизиты. После оплаты ваш заказ будет официально подтверждён.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 border-l-4 border-[#731818] p-4 mt-2">
+                    <p class="text-sm text-[#731818] italic">
+                        Если форма заполнена, но вы не связались с нами или не оплатили заказ до 20.01.2026, он считается недействительным.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Important Info -->
+        <section class="px-8 md:px-16 py-6">
+            <h3 class="font-cinzel text-xl text-[#2C2C2C] border-b border-[#C5A059] pb-2 mb-6 inline-block">Важная информация</h3>
+            <ul class="list-none space-y-3 text-lg">
+                <li class="flex items-start">
+                    <span class="text-[#C5A059] mr-2">❖</span>
+                    <span>Минимальная сумма заказа — <strong>500₽</strong>. Можно брать наборы или позиции отдельно.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#C5A059] mr-2">❖</span>
+                    <span>Доставка возможна во все страны, куда отправляет Почта России. Оплачивается отдельно.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#C5A059] mr-2">❖</span>
+                    <span><strong>Электронные зины</strong> рассылаются после отправки физических копий.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#C5A059] mr-2">❖</span>
+                    <span>Возврат средств после закрытия предзаказов невозможен.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#C5A059] mr-2">❖</span>
+                    <span>Цвет мерча может немного отличаться от превью.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#C5A059] mr-2">❖</span>
+                    <span class="italic text-gray-600 text-base">Материалы зина — художественное творчество и не формируют морально-нравственные установки.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 18+ Warning -->
+        <section class="px-6 md:px-12 py-6">
+            <div class="gold-border-box p-6 bg-[#fffbf0] text-center">
+                <div class="flex justify-center items-center gap-2 mb-2 text-[#731818] font-bold text-xl">
+                    <span class="border-2 border-[#731818] rounded-full w-8 h-8 flex items-center justify-center text-sm">18+</span>
+                    <span class="uppercase font-cinzel">Подтверждение</span>
+                </div>
+                <p class="text-gray-800">
+                    Оформляя предзаказ, вы подтверждаете: <br>
+                    <em>"Мне больше 18 лет, я осознаю характер материалов и беру на себя ответственность за потребление контента."</em>
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer / Safety -->
+        <footer class="bg-[#2C2C2C] text-[#F9F7F2] p-8 mt-8 text-center relative">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#8A6E36] via-[#C5A059] to-[#8A6E36]"></div>
+            
+            <p class="mb-6 font-cinzel text-lg">Спасибо всем за поддержку!</p>
+            
+            <div class="bg-[#1a1a1a] p-4 rounded border border-[#555] max-w-xl mx-auto">
+                <p class="text-[#C5A059] font-bold uppercase text-sm mb-2 flex justify-center items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    Будьте осторожны
+                </p>
+                <p class="text-sm text-gray-400">
+                    Общение по любым вопросам оплаты и доставки ведётся <strong>только</strong> через сообщения нашего сообщества в ВК и ТГ. Остерегайтесь мошенников.
+                </p>
+            </div>
+
+            <div class="mt-6 text-sm text-gray-500 font-cinzel">
+                PATROCHILLES ZINE 2025-2026
+            </div>
+        </footer>
+
+        <!-- Bottom Ornament -->
+        <div class="greek-border-bottom"></div>
+
+    </main>
